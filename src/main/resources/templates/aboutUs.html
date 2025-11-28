@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+	crossorigin="anonymous">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css">
+<title>메인 웹페이지</title>
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/test.css">
+<style type="text/css">
+.fs {
+	height: 400px;
+	border: 1px solid;
+	display: flex;
+}
+
+.fs > div {
+ 	text-align: center;
+	width: 50%;
+}
+
+#whatMe {
+	display: flex;
+	flex-direction: column;
+}
+
+
+img {
+	height: 100%;
+	border: 1px solid;
+	width: 100%;
+	
+}
+
+#worthAndVision {
+	display: flex;
+	justify-content: space-around;
+	
+}
+
+#worthAndVision > div {
+	height: 300px;
+	width: 45%;
+	border: 1px solid;
+	border-radius: 8px;
+}
+</style>
+</head>
+<body>
+	<div th:replace="~{fragments/layout.html :: sideBarr}"></div>
+
+
+	<div th:insert="~{fragments/layout.html :: modal}"></div>
+
+	<header th:replace="~{fragments/layout.html :: header}"></header>
+
+	<main class="bg-light">
+		<div class="container fw-bold boarder mb-3">
+			<div class="display-1 fw-bold">ABOUT US</div>
+			<hr>
+			<div class="fs mb-3">
+				<div>
+				<h3>우리 회사소개</h3>
+				<ul id="whatMe">
+					<li>급훈을 적는곳</li>
+					<li>연혁 : 1997</li>
+					<li>주소 : 서울시 강남구 테헤로길 8282-5353</li>
+					<li>종사자 : 200만명</li>
+				</ul>
+				</div>
+				<div>
+					<img alt="..." src="img/company.jpg">
+				</div>
+			</div>
+			
+			<div class="mb-3">
+				<h3>우리의 가치 와 비전</h3>
+				<hr>
+				<div id="worthAndVision">
+					<div>
+						<span>가치는 가치</span>
+					</div>
+					<div>
+						<span>비전은 보다</span>
+					</div>
+				</div>
+			</div>
+			
+				<h3>우리의 성과 우리가 뭘했을까</h3>
+				<hr>
+			<div class="fs mb-3">
+				<div>
+					<img alt="..." src="img/company.jpg">
+				</div>
+				<div>
+				<span>나도 몰라</span>
+				</div>
+			</div>
+			
+				<h3>회사 정보</h3>
+				<hr>
+			<div>
+				<span>연락처 : 01010101010</span>
+				<span>이메일 : 재깅419@ㅜㅁ.채ㅡ</span>
+				<span>찾아오는 길 : 지도 띄워주기!</span>
+			</div>
+		<hr>
+		</div>
+			<!-- our소개 -->
+			<div class="likeB">
+				<h1 class="about-title">OUR TEAM</h1>
+				<div class="carousel-container">
+					<button class="nav-arrow left">‹</button>
+
+					<div class="carousel-track">
+						<div class="card" data-index="0">
+							<img alt="..." src="img/ka.jpg">
+						</div>
+						<div class="card" data-index="1">
+							<img alt="..." src="img/s.jpg">
+						</div>
+						<div class="card" data-index="2">
+							<img alt="..." src="img/hani.jpg">
+						</div>
+						<div class="card" data-index="3">
+							<img alt="..." src="img/images.webp">
+						</div>
+						<div class="card" data-index="4">
+							<img alt="..." src="img/ugi.gif">
+						</div>
+						<div class="card" data-index="5">
+							<img alt="..." src="img/e.webp">
+						</div>
+						<button class="nav-arrow right">›</button>
+					</div>
+				</div>
+
+					<div class="member-info">
+						<h2 class="member-name">카리나</h2>
+						<p class="member-role">CEO</p>
+					</div>
+
+					<div class="dots mb-3">
+						<div class="dot active" data-index="0"></div>
+						<div class="dot active" data-index="1"></div>
+						<div class="dot active" data-index="2"></div>
+						<div class="dot active" data-index="3"></div>
+						<div class="dot active" data-index="4"></div>
+						<div class="dot active" data-index="5"></div>
+					</div>
+
+
+			</div>
+
+
+	</main>
+
+	<footer th:replace="~{fragments/layout.html :: footer}">as</footer>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+		crossorigin="anonymous"></script>
+	<script src="scr/sidebar.js"></script>
+	<script src="scr/login.js"></script>
+	<script type="text/javascript">
+	const teamMembers = [
+		{ name: "카리나", role: "에스파" },
+		{ name: "설윤", role: "엔믹스" },
+		{ name: "민지", role: "뉴진스" },
+		{ name: "장원영", role: "아이브" },
+		{ name: "우기", role: "아이들" },
+		{ name: "이채영", role: "프로미스나인" }
+	];
+
+	const cards = document.querySelectorAll(".card");
+	const dots = document.querySelectorAll(".dot");
+	const memberName = document.querySelector(".member-name");
+	const memberRole = document.querySelector(".member-role");
+	const leftArrow = document.querySelector(".nav-arrow.left");
+	const rightArrow = document.querySelector(".nav-arrow.right");
+	let currentIndex = 0;
+	let isAnimating = false;
+
+	function updateCarousel(newIndex) {
+		if (isAnimating) return;
+		isAnimating = true;
+
+		currentIndex = (newIndex + cards.length) % cards.length;
+
+		cards.forEach((card, i) => {
+			const offset = (i - currentIndex + cards.length) % cards.length;
+
+			card.classList.remove(
+				"center",
+				"left-1",
+				"left-2",
+				"right-1",
+				"right-2",
+				"hidden"
+			);
+
+			if (offset === 0) {
+				card.classList.add("center");
+			} else if (offset === 1) {
+				card.classList.add("right-1");
+			} else if (offset === 2) {
+				card.classList.add("right-2");
+			} else if (offset === cards.length - 1) {
+				card.classList.add("left-1");
+			} else if (offset === cards.length - 2) {
+				card.classList.add("left-2");
+			} else {
+				card.classList.add("hidden");
+			}
+		});
+
+		dots.forEach((dot, i) => {
+			dot.classList.toggle("active", i === currentIndex);
+		});
+
+		memberName.style.opacity = "0";
+		memberRole.style.opacity = "0";
+
+		setTimeout(() => {
+			memberName.textContent = teamMembers[currentIndex].name;
+			memberRole.textContent = teamMembers[currentIndex].role;
+			memberName.style.opacity = "1";
+			memberRole.style.opacity = "1";
+		}, 300);
+
+		setTimeout(() => {
+			isAnimating = false;
+		}, 800);
+	}
+
+	leftArrow.addEventListener("click", () => {
+		updateCarousel(currentIndex - 1);
+	});
+
+	rightArrow.addEventListener("click", () => {
+		updateCarousel(currentIndex + 1);
+	});
+
+	dots.forEach((dot, i) => {
+		dot.addEventListener("click", () => {
+			updateCarousel(i);
+		});
+	});
+
+	cards.forEach((card, i) => {
+		card.addEventListener("click", () => {
+			updateCarousel(i);
+		});
+	});
+
+	document.addEventListener("keydown", (e) => {
+		if (e.key === "ArrowLeft") {
+			updateCarousel(currentIndex - 1);
+		} else if (e.key === "ArrowRight") {
+			updateCarousel(currentIndex + 1);
+		}
+	});
+
+	let touchStartX = 0;
+	let touchEndX = 0;
+
+	document.addEventListener("touchstart", (e) => {
+		touchStartX = e.changedTouches[0].screenX;
+	});
+
+	document.addEventListener("touchend", (e) => {
+		touchEndX = e.changedTouches[0].screenX;
+		handleSwipe();
+	});
+
+	function handleSwipe() {
+		const swipeThreshold = 50;
+		const diff = touchStartX - touchEndX;
+
+		if (Math.abs(diff) > swipeThreshold) {
+			if (diff > 0) {
+				updateCarousel(currentIndex + 1);
+			} else {
+				updateCarousel(currentIndex - 1);
+			}
+		}
+	}
+
+	updateCarousel(0);
+	</script>
+</body>
+</html>

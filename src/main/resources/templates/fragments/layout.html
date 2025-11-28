@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+	crossorigin="anonymous">
+<title>메인 웹페이지</title>
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+	<!-- 모달 -->
+	<div class="modal fade" id="login" tabindex="-1"
+		aria-labelledby="modallabel" aria-hidden="true" th:fragment="modal">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+
+					<h1 class="modal-title fs-5" id="modallabel">로그인</h1>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"
+						aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<form id="signupForm">
+						<div class="container">
+							<div class="row">
+								<div class="container">
+									<div class="col-form-label d-flex">
+										<div>아이디</div>
+										<div class="col ms-3" id="errorUser" style="color: red;"></div>
+									</div>
+									<input class="form-control" type="text" id="username"
+										name="username" placeholder="아이디를 입력하세요!">
+
+								</div>
+								<div class="container">
+									<div class="col-form-label d-flex">
+										<div>비밀번호</div>
+										<div class="col ms-3" id="errorPs" style="color: red;"></div>
+									</div>
+									<input class="form-control" type="password" name="password"
+										placeholder="아이디를 입력하세요!">
+								</div>
+							</div>
+						</div>
+				</div>
+				<div class="modal-footer">
+					<button type="submit" id="signformbtn" class="btn btn-secondary">로그인</button>
+					</form>
+					<button type="button" class="btn btn-primary"
+						data-bs-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- 헤더 -->
+	<header th:fragment="header">
+		<div>
+			<ul th:if="${#authorization.expression('isAnonymous()')}" id="member">
+				<li class="nav-items"><a href="#" data-bs-toggle="modal"
+					data-bs-target="#login">로그인</a></li>
+				<li class="nav-items"><a href="/signup">회원가입</a></li>
+			</ul>
+			<ul
+				th:if="${#authorization.expression('isAuthenticated() and not isAnonymous()')}"
+				id="member">
+				<li th:text="환영합니다 + ${#authentication.name} + 님"></li>
+				<li class="nav-items"><a href="#">회원정보</a></li>
+				<li class="nav-items"><a href="/logout">로그아웃</a></li>
+			</ul>
+		</div>
+
+
+
+		<nav class="navbar navbar-expand-lg" id="menu">
+			<div class="container-fluid">
+				<a class="navbar-brand" href="/">회사명이 들어가는 공간</a>
+				<button class="navbar-toggler" type="button"
+					data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar"  aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+					</button>
+				<div class="collapse navbar-collapse" id="navbar">
+					<ul class="navbar-nav ms-auto">
+						<li class="nav-item items-1 ms-5"><a class="nav-link active" href="/">Home</a></li>
+						<li class="nav-item items-1 ms-5"><a class="nav-link" href="/aboutUs">aboutUs</a></li>
+						<li class="nav-item items-1 ms-5"><a class="nav-link" href="/board">게시판</a></li>
+						<li class="nav-item items-1 ms-5"><a class="nav-link" href="#">소개</a></li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+
+	</header>
+	
+	<!-- sideBar -->
+	<div th:fragment="sideBarr" id="sideBar">
+		<div class="iconDiv"><i class="bi bi-arrow-up-circle" id="icon2"></i></div>
+		<div id="sideBarContents">
+		<div><a href="/">Home</a></div>
+		<div><a href="/aboutUs">aboutUs</a></div>
+		<div><a href="/board">게시판</a></div>
+		</div>
+		<div class="iconDiv"><i id="icon1" class="bi bi-arrow-down-circle"></i></div>
+	</div>
+
+	<!-- footer -->
+	<footer th:fragment="footer" class="border-top">여기에는 회사의 전화번호 정보 이용방침 등등을 적을 공간입니다.
+	<p>
+	<p>
+	<p>
+	</footer>
+
+
+
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+		crossorigin="anonymous"></script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+	crossorigin="anonymous">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css">
+<title>메인 웹페이지</title>
+<link rel="stylesheet" th:href="@{/css/layout.css}">
+<style type="text/css">
+	#contentSection {
+		min-height: 500px;
+		position: relative; 
+	}
+	#content {
+	font-size: 24px;
+	}
+	
+	
+	#buttonSector {
+		position: absolute;
+		bottom: 5px;
+	}
+</style>
+<!-- th:href="@{/}" -->
+</head>
+<body>
+	<div th:replace="~{fragments/layout.html :: sideBarr}"></div>
+
+
+	<div th:insert="~{fragments/layout.html :: modal}"></div>
+
+	<header th:replace="~{fragments/layout.html :: header}"></header>
+
+	<main>
+			<div class="container" th:object="${board}">
+				<input type="hidden" id="forD" th:value="*{id}">
+				<div class="mt-4">
+					<div>
+					<span class="display-4 fw-bold py-3" th:text="'제목 : ' + *{title}"> </span> 
+					<br>
+					<br>
+					<div class="d-flex justify-content-end">
+					<span>&nbsp; | 추천 : </span> &nbsp;<span th:text="*{good} " class="good"></span> 
+					<span>&nbsp; | 비추천 : </span>&nbsp;<span
+						th:text="*{bad} " class="bad"></span>&nbsp; <span
+						th:text="' | 작성자 : ' + *{username}"></span>
+					</div>
+					</div>
+					<hr>
+				</div>
+				<div id="contentSection">
+				<div th:text="*{contents}" id="content"></div>
+				<div id="buttonSector">
+				<button onclick="good(); ">
+					<i class="bi bi-hand-thumbs-up"></i> <span th:text="*{good}" class="good"></span>
+				</button>
+				<button onclick="bad(); ">
+					<i class="bi bi-hand-thumbs-down"></i> <span th:text="*{bad}" class="bad"></span>
+				</button>
+				</div>
+				</div>
+				<hr>
+				<div th:if="*{#authentication.name == username}">
+					<button onclick="goRevise(); ">수정</button>
+					<button onclick="ruSure(); ">삭제</button>
+				</div>
+			</div>
+
+	</main>
+
+	<footer th:replace="~{fragments/layout.html :: footer}">as</footer>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+		crossorigin="anonymous"></script>
+	<script th:src="@{/scr/sidebar.js}"></script>
+	<script th:src="@{/scr/login.js}"></script>
+	<script type="text/javascript">
+	
+	
+	async function good() {
+				
+				const id = document.getElementById("forD").value;
+				const goodS = document.querySelectorAll(".good");
+				const response = await fetch('/board/good/' + id);
+				const result = await response.json();
+				goodS.forEach(g => {
+					
+						g.textContent = result.good;
+				});
+				
+	}	
+
+	async function bad() {
+			const id = document.getElementById("forD").value;
+			const badS = document.querySelectorAll(".bad");
+			const response = await fetch('/board/bad/' + id);
+			const result = await response.json();
+			badS.forEach(b => {
+				
+					b.textContent = result.bad;
+			});
+		}
+		
+		function goRevise() {
+			const id = document.getElementById("forD").value;
+			location.href = "/board/revise/" + id;			
+		}
+	
+		function ruSure() {
+			const id = document.getElementById("forD").value;
+			let check = confirm("정말로 삭제하시겠습니까??");
+			async function bd() {
+				console.log(id);
+				const response = await
+				fetch('/board/delete?id=' + id);
+				const result = await
+				response.json();
+
+				if (result.status === 'success') {
+					alert("삭제를 완료하였습니다!");
+					location.href = "/board";
+				} else {
+					alert(result.status);
+				}
+
+			}
+			if (check) {
+				bd();
+
+			}
+		};
+	</script>
+</body>
+</html>

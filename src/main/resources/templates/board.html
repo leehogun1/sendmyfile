@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+	crossorigin="anonymous">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css">
+<title>메인 웹페이지</title>
+<link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+	<div th:replace="~{fragments/layout.html :: sideBarr}"></div>
+
+
+	<div th:insert="~{fragments/layout.html :: modal}"></div>
+
+	<header th:replace="~{fragments/layout.html :: header}"></header>
+
+	<main>
+		<div class="container">
+			<div>
+			<h3>게시판</h3>
+			<a th:if="${#authorization.expression('isAuthenticated() and not isAnonymous()')}" class="button" href="/boardW">글 작성</a>			
+			</div>
+			<hr>
+			<table class="table table-hover table-sm">
+				<thead>
+					<tr>
+						<th scope="col">번호</th>
+						<th scope="col">글제목</th>
+						<th scope="col">작성자</th>
+					</tr>
+				</thead>
+				<tbody class="table-group-divider" id="boardSecter">
+					
+				</tbody>
+			</table>
+			
+			<nav class="col" aria-label="Page navigation example">
+				<ul class="pagination justify-content-center" id="b1">
+					
+				</ul>
+			</nav>
+		</div>
+
+	</main>
+
+	<footer th:replace="~{fragments/layout.html :: footer}">as</footer>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+		crossorigin="anonymous"></script>
+	<script src="scr/sidebar.js"></script>
+	<script src="scr/login.js"></script>
+	<script src="scr/boardShow.js"></script>
+	
+</body>
+</html>

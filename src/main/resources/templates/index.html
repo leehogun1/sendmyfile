@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+	crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css">	
+<title>메인 웹페이지</title>
+<link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+	<div th:replace="~{fragments/layout.html :: sideBarr}"></div>
+
+
+
+	<div th:insert="~{fragments/layout.html :: modal}"></div>
+
+	<header th:replace="~{fragments/layout.html :: header}"></header>
+
+	<main class="container-fluid">
+		<!-- 소개 -->
+		<section id="section1" class="mb-2">
+			<article class="articles container h-100">
+				<div>
+					<p>don't waste your time. Enjoy the compitition and every thing
+						in your life. you already have the power that change your
+						enviroment don't afraid keep going!</p>
+					<p>If you wanna know more about us definatly fush the button!!</p>
+					<button>learn more</button>
+				</div>
+			</article>
+		</section>
+
+		<!-- 우리의 가치 -->
+		<section class="mt-5 on-screen">
+			<div class="container">
+				<div class="row row-cols-1 row-cols-md-2" id="test3">
+					<div class="col border" id="test"></div>
+					<div class="col text-center pt-auto pb-auto d-flex flex-culomn justify-content-center" id="test2">
+					
+					<div class="container text-center align-self-center p-3">
+					<h3 class="fw-bold mb-5">Spring is Coming!!</h3>
+					<p>Upcoming spring season is 3 days.you don't have any outer for spring or looking for some good clothes??
+						no worried we prepare everything for you!! just click button and find all!!!!
+					</p>
+					<button>Find More</button>
+					</div>
+					
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- 카드 섹터 -->
+		<section id="section2" class="mt-5 mb-3 on-screen">
+			<article class="container">
+		<label for="section2" class="fw-bold">카드 뉴스</label>
+		<hr>
+				<div>
+					<div
+						class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-5">
+						<div class="col">
+							<div class="card">
+								<img src="img/ka.jpg" class="card-img-top" alt="...">
+								<div class="card-body">
+								<h4 class="card-title">Digital Architect & Strategist</h4>
+								<hr>
+									<p class="card-text">Dedicated to translating complex challenges 
+									into elegant, functional, and user-centric web solutions. My focus is 
+									on crafting clean, efficient code.</p>
+								</div>
+							</div>
+						</div>
+						<div class="col">
+							<div class="card">
+								<img src="img/education.jpg" class="card-img-top" alt="...">
+								<div class="card-body">
+								<h4 class="card-title">Digital Architect & Strategist</h4>
+								<hr>
+								<p class="card-text">Dedicated to translating complex challenges 
+									into elegant, functional, and user-centric web solutions. My focus is 
+									on crafting clean, efficient code.</p>
+								</div>
+							</div>
+						</div>
+						<div class="col">
+							<div class="card">
+								<img src="img/share.jpg" class="card-img-top" alt="...">
+								<div class="card-body">
+								<h4 class="card-title">Digital Architect & Strategist</h4>
+								<hr>
+								<p class="card-text">Dedicated to translating complex challenges 
+									into elegant, functional, and user-centric web solutions. My focus is 
+									on crafting clean, efficient code.</p>
+								</div>
+							</div>
+						</div>
+						<div class="col">
+							<div class="card">
+								<img src="img/images.webp" class="card-img-top" alt="...">
+								<div class="card-body">
+								<h4 class="card-title">Digital Architect & Strategist</h4>
+								<hr>
+									<p class="card-text">Dedicated to translating complex challenges 
+									into elegant, functional, and user-centric web solutions. My focus is 
+									on crafting clean, efficient code.</p>
+								</div>
+							</div>
+						</div>
+
+
+					</div>
+				</div>
+			</article>
+		</section>
+	</main>
+	
+	
+	
+	
+	<footer th:replace="~{fragments/layout.html :: footer}">as</footer>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+		crossorigin="anonymous">
+</script>
+<script src="scr/sidebar.js"></script>
+<script src="scr/login.js"></script>
+<script src="scr/onscreen.js"></script>
+
+</body>
+</html>

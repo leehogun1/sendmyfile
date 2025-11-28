@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+	crossorigin="anonymous">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css">
+<title>메인 웹페이지</title>
+<link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+
+
+
+	<header th:replace="~{fragments/layout.html :: header}"></header>
+
+	<main>
+		<!-- 로그인 상태일때 -->
+		<div class="container"
+			th:if="${#authorization.expression('isAuthenticated() and not isAnonymous()')}">
+
+			<h3>게시판</h3>
+			<form action="/boardW" id="submitB">
+				<input type="hidden" name="username" th:value="${#authentication.name}">
+				제목 : <input name="title"> <br> <br> <br> 내용
+				<hr>
+				<textarea rows="5" cols="100" name="contents" style="resize: none;"></textarea>
+				<button type="submit">제출</button>
+			</form>
+
+		</div>
+
+		<!-- 아닐떄 -->
+		<div class="container"
+			th:if="${#authorization.expression('isAnonymous()')}">
+			<h1>잘못된 접근!</h1>
+			<a href="/board">게시판 페이지로!</a>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout.html :: footer}">as</footer>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+		crossorigin="anonymous"></script>
+	<script src="scr/boardWrite.js"></script>
+</body>
+</html>

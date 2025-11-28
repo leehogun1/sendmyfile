@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<button type="button" id="tttt">출력</button>
+<div id="ss"></div>
+
+<script type="text/javascript">
+
+document.addEventListener('DOMContentLoaded',async function() {
+	const res = await fetch("/test");
+const data = await res.json();
+console.log(data[0].id);
+const div = document.createElement('div');
+data.forEach(function(d) {
+	div.append(d.id,d.username,d.password);
+}); 
+document.getElementById("ss").append(div);
+});
+
+
+document.getElementById("tttt").addEventListener("click",
+async function () {
+	
+const res = await fetch("/test");
+const data = await res.json();
+console.log(data[0].id);
+const div = document.createElement('div');
+data.forEach(function(d) {
+	div.append(d.id,d.username,d.password);
+}); 
+document.getElementById("ss").append(div);
+
+} 
+)
+</script>
+</body>
+</html>

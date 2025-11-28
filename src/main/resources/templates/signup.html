@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css"
+	rel="stylesheet">
+<title>Bootstrap demo</title>
+</head>
+<body>
+	<main>
+		<form id="signForm">
+			<div class="container mx-auto mw-50 mt-5">
+				<div class="row justify-content-center">
+					<div class="col-auto mb-5">
+						<a class="display-5 fw-bord text-decoration-none bs-dark" href="/"><strong>회원가입페이지</strong></a>
+					</div>
+				</div>
+
+				<div class="row justify-content-center mb-2">
+					<div class="col col-md-9 col-lg-7 col-xl-6 col-xxl-5">
+						<div class="d-flex">
+							<label for="id" class="form-label">아이디</label>
+							<div class="ms-3 text-danger" id="idArlet"></div>
+						</div>
+						<div class="input-group">
+						<input class="form-control" id="id" name="username"
+							placeholder="8 ~ 10 자리 입력">
+						<button class="btn btn-primary" id="idCheckBtn" type="button">중복체크</button>
+						</div>
+					</div>
+				</div>
+				<div class="row justify-content-center mb-2">
+					<div class="col col-md-9 col-lg-7 col-xl-6 col-xxl-5">
+						<div class="d-flex">
+							<label for="password" class="col-form-control mb-2">비밀번호</label>
+							<div class="ms-3 text-danger" id="psArlet"></div>
+						</div>
+						<input type="password" class="form-control" id="password"
+							name="password" placeholder="8 ~ 16 자리 숫자,영문,특수기호를 하나씩 포함">
+					</div>
+				</div>
+				<div class="row justify-content-center mb-2">
+					<div class="col col-md-9 col-lg-7 col-xl-6 col-xxl-5">
+						<label for="passwordcomfirm" class="col-form-control mb-2">비밀번호확인</label>
+						<input type="password" class="form-control" id="passwordcomfirm"
+							name="passwordcomfirm">
+					</div>
+				</div>
+
+
+				<div class="row mt-3 justify-content-center">
+					<div class="col col-md-9 col-lg-7 col-xl-6 col-xxl-5">
+						<button class="btn btn-primary w-100" type="submit">입력</button>
+					</div>
+				</div>
+			</div>
+
+		</form>
+	</main>
+
+
+<script type="text/javascript">
+document.getElementById("idCheckBtn").addEventListener('click', async (e) => {
+		e.preventDefault();
+	if(!document.querySelector('input[name="username"]').value.trim()) {
+		alert("값을 입력하세요!")
+	} else {
+		
+		const formData = {
+				username : document.querySelector('input[name="username"]').value
+		}
+		
+		const CheckId = await fetch('/checkId' , {
+			method : 'POST',
+			headers : { 'Content-Type' : 'application/json'},
+			body : JSON.stringify(formData)}
+		);
+		
+		const result = await CheckId.json();
+		if(result.status == 'error') {
+			const errorUser = result.message;
+			alert(errorUser);
+			document.querySelector('input[name="username"]').value = "";
+		} else {
+			const errorUser = result.message;
+			alert(errorUser);
+			document.querySelector('input[name="username"]').readOnly = true;
+			
+		}
+		
+		
+	}
+	});
+</script>
+
+
+
+	<script>
+	
+		
+	document.getElementById("signForm").addEventListener('submit', async (e) => {
+		 e.preventDefault();
+	if(document.querySelector('input[name="username"]').readOnly == false) {
+		alert("아이디 중복 체크를 먼저 해주세요!");
+	} else {
+		document.getElementById('idArlet').textContent = "";
+		document.getElementById('psArlet').textContent = "";
+		
+		const formData = {
+			        username: document.querySelector('input[name="username"]').value,
+			        password: document.querySelector('input[name="password"]').value
+		 };
+		if(formData.password !== document.querySelector('input[name="passwordcomfirm"]').value || !formData.password.trim()) {
+			document.getElementById('psArlet').textContent = "비밀번호를 확인해주세요!";
+		document.querySelector('input[name="password"]').focus();			
+		} else {
+			
+			const ValRes = await fetch('/signup-Val',{
+		        method: 'POST',
+		        headers: { 'Content-Type': 'application/json'},
+		        body: JSON.stringify(formData)}
+			);
+		
+		const Valresult = await ValRes.json();
+		
+		if(Valresult.status == 'error') {
+			if(Valresult["errors"].username != null) {
+		    	const errorUser = Valresult["errors"].username;
+		    	document.getElementById('idArlet').textContent = errorUser;
+		        	
+		        }
+		        
+		        if(Valresult["errors"].password != null) {
+		    	const errorPs = Valresult["errors"].password;
+		    	document.getElementById('psArlet').textContent = errorPs;
+		        	
+		        }
+		} else {
+			alert("회원가입 성공!");
+			location.href = "/";
+		}
+		
+		
+		
+		}
+		
+	
+		
+	};
+});
+	
+	
+	</script>
+
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+		crossorigin="anonymous"></script>
+</body>
